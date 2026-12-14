@@ -92,7 +92,7 @@ public struct AutotouchClient: Sendable {
     /// Default base URL for the Autotouch REST API.
     public static let defaultBaseURL = URL(string: "https://app.autotouch.ai/api")!
     /// Default `User-Agent` header sent with SDK requests.
-    public static let defaultUserAgent = "autotouch-swift/0.1.0"
+    public static let defaultUserAgent = "autotouch-swift/0.1.1"
 
     /// Configured API base URL.
     public let baseURL: URL
