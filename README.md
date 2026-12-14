@@ -1,7 +1,6 @@
 # Autotouch Swift SDK
 
 [![CI](https://github.com/Autotouch-AI/autotouch-swift/actions/workflows/ci.yml/badge.svg)](https://github.com/Autotouch-AI/autotouch-swift/actions/workflows/ci.yml)
-[![CocoaPods](https://img.shields.io/cocoapods/v/Autotouch.svg)](https://cocoapods.org/pods/Autotouch)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Official Swift SDK for [Autotouch AI](https://www.autotouch.ai).
@@ -16,7 +15,7 @@ Autotouch is the AI-first sales engagement platform for growing sales teams. AI 
 
 ## Installation
 
-### Swift Package Manager
+### Swift Package Manager (Recommended)
 
 Add `autotouch-swift` to your `Package.swift` dependencies:
 
@@ -44,12 +43,12 @@ let package = Package(
 )
 ```
 
-### CocoaPods
+### CocoaPods (Direct Git)
 
-Add `Autotouch` to your `Podfile`:
+CocoaPods Trunk became read-only on December 2, 2026 and no longer accepts new podspecs. You can still integrate `Autotouch.podspec` directly from Git in your `Podfile`:
 
 ```ruby
-pod 'Autotouch', '~> 0.1'
+pod 'Autotouch', :git => 'https://github.com/Autotouch-AI/autotouch-swift.git', :tag => '0.1.1'
 ```
 
 Then run:
@@ -224,7 +223,6 @@ let client = try AutotouchClient(apiKey: "test-key") { request in
 - [Autotouch AI](https://www.autotouch.ai)
 - [REST API Documentation](https://www.autotouch.ai/docs/api)
 - [Developer API Quickstart](https://www.autotouch.ai/docs/api/quickstart)
-- [CocoaPods](https://cocoapods.org/pods/Autotouch)
 
 ## License
 
