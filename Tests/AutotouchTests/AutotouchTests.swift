@@ -212,7 +212,7 @@ final class AutotouchTests: XCTestCase {
         let box = RecordedRequestBox()
         let client = try AutotouchClient(apiKey: "at_test_key") { request in
             box.append(request)
-            if request.url?.path.hasSuffix("/leads/query") == true {
+            if request.url?.absoluteString.hasSuffix("/leads/query") == true {
                 let json = #"""
                 {
                   "leads": [
@@ -298,25 +298,25 @@ final class AutotouchTests: XCTestCase {
         let box = RecordedRequestBox()
         let client = try AutotouchClient(apiKey: "at_test_key") { request in
             box.append(request)
-            let path = request.url?.path ?? ""
-            switch (request.httpMethod, path) {
-            case ("POST", "/api/companies/"):
+            let urlString = request.url?.absoluteString ?? ""
+            switch (request.httpMethod, urlString) {
+            case ("POST", "https://app.autotouch.ai/api/companies/"):
                 let json = #"{"id":"comp_1","name":"Acme Corp","domain":"acme.com","employee_count":"150"}"#
                 return (Data(json.utf8), Self.makeResponse(url: request.url!, statusCode: 201))
-            case ("GET", "/api/companies/comp_1"):
+            case ("GET", "https://app.autotouch.ai/api/companies/comp_1"):
                 let json = #"{"_id":"comp_1","name":"Acme Corp","domain":"acme.com","employee_count":150}"#
                 return (Data(json.utf8), Self.makeResponse(url: request.url!))
-            case ("PATCH", "/api/companies/comp_1"):
+            case ("PATCH", "https://app.autotouch.ai/api/companies/comp_1"):
                 let json = #"{"id":"comp_1","name":"Acme Corporation","industry":"B2B SaaS","employee_count":"200"}"#
                 return (Data(json.utf8), Self.makeResponse(url: request.url!))
-            case ("POST", "/api/companies/query"):
+            case ("POST", "https://app.autotouch.ai/api/companies/query"):
                 let json = #"{"companies":[{"id":"comp_1","name":"Acme Corporation"}],"has_more":false,"total":1}"#
                 return (Data(json.utf8), Self.makeResponse(url: request.url!))
-            case ("POST", "/api/companies/delete"):
+            case ("POST", "https://app.autotouch.ai/api/companies/delete"):
                 let json = #"{"success":true,"deleted_count":1}"#
                 return (Data(json.utf8), Self.makeResponse(url: request.url!))
             default:
-                XCTFail("Unexpected request: \(request.httpMethod ?? "") \(path)")
+                XCTFail("Unexpected request: \(request.httpMethod ?? "") \(urlString)")
                 return (Data("{}".utf8), Self.makeResponse(url: request.url!, statusCode: 500))
             }
         }

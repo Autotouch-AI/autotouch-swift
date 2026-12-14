@@ -9,9 +9,9 @@ on:
 jobs:
   test-macos:
     name: macOS (swift test)
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check Swift version
         run: swift --version
       - name: Verify package manifest
@@ -25,7 +25,7 @@ jobs:
     container:
       image: swift:6.0-jammy
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check Swift version
         run: swift --version
       - name: Verify package manifest
